@@ -9,6 +9,20 @@ terraform {
   }
 }
 
+locals {
+  cloud   = "aws"
+  program = "idp"
+  project = "cloud-auth"
+}
+
+locals {
+  tags = merge(var.tags, {
+    program = local.program
+    project = local.project
+    env     = "dev"
+  })
+}
+
 ## ---------------------------------------------------------------------------------------------------------------------
 ## RANDOM STRING RESOURCE
 ##
@@ -26,19 +40,7 @@ resource "random_string" "this" {
 }
 
 locals {
-  cloud   = "aws"
-  program = "idp"
-  project = "cloud-auth"
-}
-
-locals {
   suffix = "${random_string.this.id}-${local.program}-${local.project}"
-
-  tags = merge(var.tags, {
-    program = local.program
-    project = local.project
-    env     = "dev"
-  })
 }
 
 ## ---------------------------------------------------------------------------------------------------------------------
@@ -125,7 +127,7 @@ data "aws_iam_policy_document" "permissions" {
 ## ---------------------------------------------------------------------------------------------------------------------
 ## AWS IAM POLICY RESOUCE
 ##
-## This resouce creates an IAM policy with the policy contents defined in the 
+## This resouce creates an IAM policy with the policy contents defined in the
 ## data.aws_iam_policy_document.permissions JSON document.
 ##
 ## Parameters:
@@ -180,7 +182,7 @@ data "aws_iam_policy_document" "group" {
 ## ---------------------------------------------------------------------------------------------------------------------
 ## AWS IAM POLICY RESOUCE
 ##
-## This resouce creates an IAM policy with the policy contents defined in the 
+## This resouce creates an IAM policy with the policy contents defined in the
 ## data.aws_iam_policy_document.group JSON document.
 ##
 ## Parameters:
@@ -196,11 +198,10 @@ resource "aws_iam_policy" "group" {
   policy      = data.aws_iam_policy_document.group.json
 }
 
-
 ## ---------------------------------------------------------------------------------------------------------------------
 ## AWS IAM POLICY RESOUCE
 ##
-## This resouce attches an IAM policy with the policy contents defined in the 
+## This resouce attches an IAM policy with the policy contents defined in the
 ## data.aws_iam_policy_document.group JSON document to a specific IAM group.
 ##
 ## Parameters:

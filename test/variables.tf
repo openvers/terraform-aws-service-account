@@ -37,13 +37,13 @@ variable "tags" {
 variable "GITHUB_REPOSITORY_OWNER" {
   type        = string
   description = "Github Actions Default ENV Variable for the Repo Owner"
-  default     = "sim-parables"
+  default     = "openvers"
 }
 
 variable "GITHUB_REPOSITORY" {
   type        = string
   description = "Github Actions Default ENV Variable for the Repo Path"
-  default     = "sim-parables/terraform-aws-service-account"
+  default     = "openvers/terraform-aws-service-account"
 }
 
 variable "GITHUB_REF" {

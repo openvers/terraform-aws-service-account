@@ -4,6 +4,6 @@ output "assume_role" {
 }
 
 output "assume_role_arn" {
-  description = "AWS IAM Assume Role with Web Identity Name"
+  description = "AWS IAM Assume Role with Web Identity ARN"
   value       = aws_iam_role.this.arn
 }

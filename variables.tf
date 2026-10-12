@@ -44,7 +44,17 @@ variable "roles_list" {
     "iam:GetGroupPolicy",
     "iam:PutGroupPolicy",
     "iam:DeleteGroupPolicy",
-    "iam:DetachGroupPolicy"
+    "iam:DetachGroupPolicy",
+    "iam:CreateOpenIDConnectProvider",
+    "iam:GetOpenIDConnectProvider",
+    "iam:ListOpenIDConnectProviders",
+    "iam:DeleteOpenIDConnectProvider",
+    "iam:UpdateOpenIDConnectProviderThumbprint",
+    "iam:AddClientIDToOpenIDConnectProvider",
+    "iam:RemoveClientIDFromOpenIDConnectProvider",
+    "iam:TagOpenIDConnectProvider",
+    "iam:UntagOpenIDConnectProvider",
+    "iam:ListOpenIDConnectProviderTags"
   ]
 }
 

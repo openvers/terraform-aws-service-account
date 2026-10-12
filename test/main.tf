@@ -113,7 +113,7 @@ provider "aws" {
 }
 
 ##---------------------------------------------------------------------------------------------------------------------
-## AWS IDENTITY FEDERATION ROLES MODULE
+## AWS IDENTITY FEDERATION MODULE
 ##
 ## This module configured IAM Trust policies to provide OIDC federated access from Github Actions to AWS.
 ##
@@ -123,8 +123,8 @@ provider "aws" {
 ## Providers:
 ## - `aws.accountgen`: Alias for the AWS provider for generating service accounts.
 ##---------------------------------------------------------------------------------------------------------------------
-module "aws_identity_federation_roles" {
-  source     = "../modules/identity_federation_roles"
+module "aws_identity_federation" {
+  source     = "../modules/identity_federation"
   depends_on = [module.aws_service_account]
 
   assume_role_policies  = local.assume_role_policies
